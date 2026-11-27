@@ -146,6 +146,39 @@ main{margin:0;background:#fff}.content{padding:0}
 .week{grid-template-columns:repeat(5,1fr);gap:8px}.weekend{grid-template-columns:repeat(2,1fr)}
 .day,.card,.notes{box-shadow:none;break-inside:avoid}.day:hover,.card:hover{transform:none}
 .notes::before{display:none}}
+
+/* Darker text for improved readability */
+:root{--ink:#432333;--soft:#694657}
+h1,.brand,.number,.toolbar strong,.toolbar #now,.dayhead h3,.notes h2,dialog h2,.add,.badge,.nav button.active,.foot button{color:#82304f}
+aside .small,.foot,.nav button{color:#70304e}
+.intro .small,form label,.tag{color:#794258}
+.dayhead.today h3,.dayhead.today div{color:#59243c}
+.done b{color:#795565}
+.empty{color:#795565}
+.tag.alta{color:#8c2045}.tag.baixa{color:#32633d}
+input::placeholder,textarea::placeholder{color:#795565;opacity:1}
+
+/* Refinamentos v3: mais calma visual, atrasos, ações rápidas */
+:root{--paper:#fbf6f8;--line:#efd9e1;--sh:0 1px 2px #8d3b6014,0 6px 16px -10px #8d3b6040;--sh2:0 2px 4px #8d3b6018,0 12px 24px -12px #8d3b6055}
+main{background:var(--paper)}
+aside{background:#f9dce6;box-shadow:none;border-right:1px solid var(--line)}
+aside::before,aside::after,.nav button.active::after,.card::after,.bar i::after,dialog::before,h1::after,.empty::before,.notes::before{content:none}
+button:hover,.nav button:hover,.card:hover,.day:hover,.task:hover{transform:none}
+.badge{animation:none}.badge.late{background:#b02d58;color:#fff;box-shadow:none}
+.card.late{border-color:#f0b4c4;background:#fff7f8}.card.late .number{color:#b02d58}
+.day.over .dayhead{background:#fdeceb}
+.task{background:#fff;border-left:4px solid var(--cat,#d8b4c3)}
+.task.done{background:#fbf4f7;border-left-color:var(--line)}
+.icon{width:32px;height:32px}
+@media(hover:hover){.task .icon{opacity:0}.task:hover .icon,.task:focus-within .icon{opacity:1}}
+.toolbar select{max-width:190px}
+#toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);background:#432333;color:#fff;padding:10px 12px 10px 18px;border-radius:14px;box-shadow:0 12px 30px -10px #0006;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:20;display:flex;gap:12px;align-items:center}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{background:transparent;border:1px solid #ffffff66;color:#fff;padding:5px 12px}
+.week.weekend{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1181px) and (max-width:1360px){.week:not(.list):not(.weekend){grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:760px){.week.weekend{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style></head>
 <body>
 <aside>
@@ -153,7 +186,8 @@ main{margin:0;background:#fff}.content{padding:0}
     <div class="brand">Planner Digital</div>
     <div class="small">meu cantinho organizado</div>
 <nav class="nav">
-    <button class="active" data-view="week"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Minha semana</span></button>
+<button class="active" data-view="all"><svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 14h8"/></svg><span>Todas as demandas</span></button>
+    <button data-view="week"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M8 3v4M16 3v4M3 10h18"/></svg><span>Minha semana</span></button>
     <button data-view="today"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.4 5 5.6.7-4.1 3.9 1 5.5L12 15.400 7.100 18.100l1-5.500L4 8.700 9.600 8z"/></svg><span>Meu dia</span></button>
     <button data-view="pending"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Pendências</span></button>
     <button data-view="history"><svg class="i" viewBox="0 0 24 24"><path d="M12 20.500s-8-4.500-8-10.500a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 10c0 6-8 10.500-8 10.500z"/></svg><span>Concluídas</span></button>
@@ -168,24 +202,25 @@ main{margin:0;background:#fff}.content{padding:0}
     <div>
     <h1>Gestão de demandas</h1>
     <div class="status" id="saveStatus">Salvamento automático local</div></div>
-    <button class="primary" id="new">＋ Nova demanda</button>
+    <button class="primary" id="new" title="Atalho: N">＋ Nova demanda</button>
 </header>
     <div class="content">
     <div class="intro">
     <div>
-    <div class="small">Planejamento operacional</div>
-    <h2 id="heading">Minha semana</h2><p class="muted">Organize suas entregas e acompanhe o andamento das atividades.</p></div>
+    
+    <h2 id="heading">Todas as demandas</h2><p class="muted">Organize suas entregas e acompanhe o andamento das atividades.</p></div>
     <button onclick="window.print()">🖨 &nbsp;Imprimir planner</button></div>
     <div class="metrics" id="metrics"></div>
     <div class="toolbar">
     <button id="prev" aria-label="Semana anterior">‹</button>
     <button id="now">Hoje</button>
     <button id="next" aria-label="Próxima semana">›</button><strong id="range"></strong>
-    <input id="search" placeholder="Buscar demanda…" aria-label="Buscar demanda">
+    <input id="search" placeholder="Buscar demanda…  ( / )" aria-label="Buscar demanda">
     <select id="filter" aria-label="Filtrar status">
     <option value="all">Todos os status</option>
     <option value="pending">Pendentes</option>
-    <option value="done">Concluídas</option></select></div>
+    <option value="done">Concluídas</option></select>
+    <select id="cat" aria-label="Filtrar categoria"><option value="">Todas as categorias</option></select></div>
     <div id="board" class="week"></div>
     <div id="weekend" class="week weekend"></div>
 <section class="notes" id="notesBox">
@@ -193,6 +228,7 @@ main{margin:0;background:#fff}.content{padding:0}
     <textarea id="notes" aria-label="Anotações da semana" placeholder="Ideias, lembretes, pontos de atenção…"></textarea>
 </section></div>
 </main>
+<div id="toast" role="status" aria-live="polite"></div>
 <dialog id="modal">
 <form id="form">
     <h2 id="modalTitle">Nova demanda</h2>
@@ -228,7 +264,7 @@ main{margin:0;background:#fff}.content{padding:0}
 <script>
 
 // 1. Configuração e armazenamento local (localStorage).
-const $ = id => document.getElementById(id), KEY = 'planner-rosa-v1';
+const $ = id => document.getElementById(id), KEY = 'planner-rosa-v2-completo';
 // Dados iniciais (usados só se ainda não houver nada salvo neste navegador).
 let data = {"tasks": [{"id": "mwxymoo9gnl19hd8pkp", "title": "Conferencia de Cnaes", "date": "2026-11-26", "priority": "Alta", "category": "Relatórios", "detail": "", "done": true}, {"id": "mwxyptay6sgrnfc8wh", "title": "Historia consulta de sócios", "date": "2026-11-26", "priority": "Média", "category": "Outras demandas", "detail": "ajustar oque a Gabi e o Jeferson pediu. \ninformações de sócios sobrepor-se conforme as regras da história do azix da Ge", "done": false}, {"id": "mwxyrxvsfi4k8jjqka7", "title": "Historia - Últimos itens comprados", "date": "2026-11-26", "priority": "Alta", "category": "Histórias", "detail": "Ajustar regras de perfil que pode ver\n\nVendedor só pode visualizar primeira e última compra -  que o cliente fez com ele ou que ele emitiu.\nB2B - VER TUDO \nClientes Livres - todo mundo pode ver esse dado\nCélula, apoio pode ver tudo.", "done": false}, {"id": "mwxyys7vwk2io1ig1ed", "title": "Prepara Base oferta express", "date": "2026-11-26", "priority": "Alta", "category": "Campanhas", "detail": "", "done": true}, {"id": "mwywb0dy23r1he7ofz5", "title": "Oferta Express - Disparo via whats", "date": "2026-11-27", "priority": "Alta", "category": "Campanhas", "detail": "", "done": true}, {"id": "mwywbco7xclx6vojta", "title": "Enviar relatório para o chefe do disparo", "date": "2026-11-27", "priority": "Média", "category": "Campanhas", "detail": "", "done": false}, {"id": "mwywd1qe9r36jjte9sm", "title": "Carrossel - Vonder e atacado  - Mais clicados", "date": "2026-11-27", "priority": "Média", "category": "Outras demandas", "detail": "", "done": false}, {"id": "mwywnludbtuqidsyw", "title": "Fazer preços  - Bons negócios de segunda", "date": "2026-11-27", "priority": "Baixa", "category": "Campanhas", "detail": "", "done": false}, {"id": "mwywo9a55bnibeuxklv", "title": "Preços BN Grandes Marcas", "date": "2026-11-27", "priority": "Alta", "category": "Campanhas", "detail": "", "done": false}, {"id": "mwywrh0t46uvipgvw9p", "title": "Historias novas da Gabi - PO", "date": "2026-11-30", "priority": "Alta", "category": "Outras demandas", "detail": "", "done": false}, {"id": "mwywzndwu7efu417qz", "title": "Preços Oferta relâmpago", "date": "2026-11-27", "priority": "Alta", "category": "Campanhas", "detail": "", "done": false}, {"id": "mwyy2fy2q4zpe8cy2ft", "title": "Cadastro de obs do vendedor - subir no Mine", "date": "2026-11-26", "priority": "Alta", "category": "Histórias", "detail": "", "done": true}], "notes": {}};
 try {
@@ -241,7 +277,7 @@ catch (e) {
 }
 ;
 // 2. Estado da interface e utilitários de datas.
-let view = 'week', anchor = new Date(), editing = null;
+let view = 'all', anchor = new Date(), editing = null;
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, parse = s => new Date(s + 'T12:00:00'), add = (d, n) => { let x = new Date(d); x.setDate(x.getDate() + n); return x; }, monday = d => add(d, -((d.getDay() + 6) % 7)), today = () => iso(new Date()), fmt = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // 3. Persistência das demandas. Ponto de integração futura com Supabase.
 function save() { try {
@@ -254,7 +290,31 @@ catch (e) {
 // 4. Formulário de cadastro e edição.
 function openTask(date, id) { editing = id || null; let t = data.tasks.find(x => x.id === id); $('modalTitle').textContent = t ? 'Editar demanda' : 'Nova demanda'; $('title').value = t?.title || ''; $('date').value = t?.date || date; $('priority').value = t?.priority || 'Média'; $('category').value = t?.category || 'Outras demandas'; $('detail').value = t?.detail || ''; $('modal').showModal(); $('title').focus(); }
 // 5. Indicadores, filtros e renderização do planner.
-function render() { let start = monday(anchor), end = add(start, 6), weekKey = iso(start), weekly = data.tasks.filter(t => t.date >= weekKey && t.date <= iso(end)), scope = view === 'week' ? weekly : view === 'today' ? data.tasks.filter(t => t.date === today()) : data.tasks.filter(t => view === 'pending' ? !t.done : t.done), done = scope.filter(t => t.done).length, pct = scope.length ? Math.round(done / scope.length * 100) : 0; $('metrics').innerHTML = [['Demandas', scope.length], ['Concluídas', done], ['Pendentes', scope.length - done], ['Progresso', pct + '%']].map(([a, b], i) => `<div class="card"><div class="small"><span class="ico">${['♡','✓','✿','★'][i]}</span>${a}</div><div class="number">${b}</div>${i === 3 ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}</div>`).join(''); $('range').textContent = view === 'week' ? `${fmt(start)} – ${fmt(end)} / ${end.getFullYear()}` : view === 'today' ? fmt(new Date()) : 'Todas as semanas'; $('prev').hidden = $('next').hidden = view !== 'week'; $('notesBox').hidden = view !== 'week'; $('notes').value = data.notes[weekKey] || ''; let q = $('search').value.toLowerCase(), f = $('filter').value; let visible = scope.filter(t => (f === 'all' || (f === 'done' ? t.done : !t.done)) && [t.title, t.category, t.detail].join(' ').toLowerCase().includes(q)); let dates = view === 'week' ? Array.from({ length: 7 }, (_, i) => iso(add(start, i))) : view === 'today' ? [today()] : [...new Set(visible.map(t => t.date))].sort(); function dayHTML(s) { let d = parse(s), all = scope.filter(t => t.date === s), items = visible.filter(t => t.date === s); return `<section class="day"><div class="dayhead ${s === today() ? 'today' : ''}"><h3>${d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '')}</h3>${s === today() ? '<span class="badge">♡ hoje</span>' : ''}<div>${fmt(d)} · ${all.filter(t => t.done).length}/${all.length} feitas</div></div><div class="tasks">${items.map(t => `<div class="task ${t.done ? 'done' : ''}"><input type="checkbox" aria-label="Concluir ${esc(t.title)}" data-toggle="${esc(t.id)}" ${t.done ? 'checked' : ''}><div class="taskbody"><b>${esc(t.title)}</b><div><span class="tag">${esc(t.category)}</span><span class="tag ${t.priority === 'Alta' ? 'alta' : t.priority === 'Baixa' ? 'baixa' : ''}">${esc(t.priority)}</span></div>${t.detail ? `<div class="muted" style="margin-top:5px;white-space:pre-wrap">${esc(t.detail)}</div>` : ''}</div><button class="icon" title="Editar" data-edit="${esc(t.id)}"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="icon" title="Excluir" data-delete="${esc(t.id)}"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v6M14 11v6"/></svg></button></div>`).join('') || '<div class="empty">Nenhuma demanda por aqui.</div>'}</div><button class="add" data-add="${s}">＋ Adicionar</button></section>`; } $('board').className = 'week ' + (view === 'week' ? '' : 'list'); $('board').innerHTML = (view === 'week' ? dates.slice(0, 5) : dates).map(dayHTML).join('') || '<div class="card">Nenhuma demanda encontrada.</div>'; $('weekend').innerHTML = view === 'week' ? dates.slice(5).map(dayHTML).join('') : ''; }
+const CAT = {'Histórias':'#8b6bbf','Campanhas':'#e0709a','Chamados':'#d9893b','Homologações':'#3f9484','Reuniões':'#5d8bc9','Relatórios':'#a58a3c','Outras demandas':'#b79aa8'}, RANK = {'Alta':0,'Média':1,'Baixa':2};
+function render() {
+  const t0 = today(), start = monday(anchor), end = add(start, 6), weekKey = iso(start);
+  const scope = view === 'all' ? data.tasks : view === 'week' ? data.tasks.filter(t => t.date >= weekKey && t.date <= iso(end)) : view === 'today' ? data.tasks.filter(t => t.date === t0) : data.tasks.filter(t => view === 'pending' ? !t.done : t.done);
+  const done = scope.filter(t => t.done).length, late = scope.filter(t => !t.done && t.date < t0).length, pct = scope.length ? Math.round(done / scope.length * 100) : 0;
+  $('metrics').innerHTML = [['Pendentes', scope.length - done], ['Atrasadas', late], ['Concluídas', done], ['Progresso', pct + '%']].map(([a, b], i) => `<div class="card ${i === 1 && late ? 'late' : ''}"><div class="small">${a}</div><div class="number">${b}</div>${i === 3 ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}</div>`).join('');
+  $('range').textContent = view === 'week' ? `${fmt(start)} – ${fmt(end)} / ${end.getFullYear()}` : view === 'today' ? fmt(new Date()) : 'Todas as semanas';
+  $('prev').hidden = $('next').hidden = view !== 'week'; $('notesBox').hidden = view !== 'week'; $('notes').value = data.notes[weekKey] || '';
+  const q = $('search').value.toLowerCase(), f = $('filter').value, c = $('cat').value;
+  const visible = scope.filter(t => (f === 'all' || (f === 'done' ? t.done : !t.done)) && (!c || t.category === c) && [t.title, t.category, t.detail].join(' ').toLowerCase().includes(q));
+  const ds = [...new Set(visible.map(t => t.date))];
+  // Hoje e futuro primeiro (mais próximo no topo); datas passadas depois, da mais recente para a mais antiga.
+  const dates = view === 'week' ? Array.from({ length: 7 }, (_, i) => iso(add(start, i))) : view === 'today' ? [t0] : [...ds.filter(d => d >= t0).sort(), ...ds.filter(d => d < t0).sort().reverse()];
+  const taskHTML = t => `<div class="task ${t.done ? 'done' : ''}" draggable="true" data-id="${esc(t.id)}" style="--cat:${CAT[t.category] || '#b79aa8'}"><input type="checkbox" aria-label="Concluir ${esc(t.title)}" data-toggle="${esc(t.id)}" ${t.done ? 'checked' : ''}><div class="taskbody"><b>${esc(t.title)}</b><div><span class="tag">${esc(t.category)}</span><span class="tag ${t.priority === 'Alta' ? 'alta' : t.priority === 'Baixa' ? 'baixa' : ''}">${esc(t.priority)}</span></div>${t.detail ? `<div class="muted" style="margin-top:5px;white-space:pre-wrap">${esc(t.detail)}</div>` : ''}</div>${t.done ? '' : `<button class="icon" title="${t.date < t0 ? 'Mover para hoje' : 'Adiar 1 dia'}" aria-label="${t.date < t0 ? 'Mover para hoje' : 'Adiar 1 dia'}" data-move="${esc(t.id)}"><svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>`}<button class="icon" title="Editar" aria-label="Editar" data-edit="${esc(t.id)}"><svg class="i" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></button><button class="icon" title="Excluir" aria-label="Excluir" data-delete="${esc(t.id)}"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2m-9 0 1 14h8l1-14M10 11v6M14 11v6"/></svg></button></div>`;
+  function dayHTML(s) {
+    const d = parse(s), all = scope.filter(t => t.date === s), over = s < t0 && all.some(t => !t.done);
+    const items = visible.filter(t => t.date === s).sort((a, b) => a.done - b.done || RANK[a.priority] - RANK[b.priority]);
+    return `<section class="day ${over ? 'over' : ''}" data-date="${s}"><div class="dayhead ${s === t0 ? 'today' : ''}"><h3>${d.toLocaleDateString('pt-BR', { weekday: 'long' }).replace('-feira', '')}</h3>${s === t0 ? '<span class="badge">hoje</span>' : over ? '<span class="badge late">atrasada</span>' : ''}<div>${fmt(d)}/${d.getFullYear()} · ${all.filter(t => t.done).length}/${all.length} feitas</div></div><div class="tasks">${items.map(taskHTML).join('') || '<div class="empty">Nenhuma demanda por aqui.</div>'}</div><button class="add" data-add="${s}">＋ Adicionar</button></section>`;
+  }
+  $('board').className = 'week ' + (view === 'week' ? '' : 'list');
+  $('board').innerHTML = (view === 'week' ? dates.slice(0, 5) : dates).map(dayHTML).join('') || '<div class="card">Nenhuma demanda encontrada.</div>';
+  $('weekend').innerHTML = view === 'week' ? dates.slice(5).map(dayHTML).join('') : '';
+}
+let tm;
+function toast(msg, undo) { const el = $('toast'); el.innerHTML = esc(msg) + (undo ? ' <button id="undo">Desfazer</button>' : ''); el.classList.add('show'); clearTimeout(tm); tm = setTimeout(() => el.classList.remove('show'), 6000); if (undo) $('undo').onclick = () => { undo(); el.classList.remove('show'); }; }
 // 6. Cadastro, edição e eventos da interface.
 $('form').onsubmit = e => { e.preventDefault(); let title = $('title').value.trim(); if (!title)
     return; let old = data.tasks.find(t => t.id === editing), t = { id: old?.id || Date.now().toString(36) + Math.random().toString(36).slice(2), title, date: $('date').value, priority: $('priority').value, category: $('category').value, detail: $('detail').value, done: old?.done || false }; if (old)
@@ -263,20 +323,14 @@ else
     data.tasks.push(t); anchor = parse(t.date); save(); $('modal').close(); render(); };
 $('cancel').onclick = () => $('modal').close();
 $('new').onclick = () => openTask(view === 'week' && iso(monday(anchor)) !== iso(monday(new Date())) ? iso(monday(anchor)) : today());
-document.addEventListener('click', e => { let b = e.target.closest('button'); if (!b)
-    return; if (b.dataset.add)
-    openTask(b.dataset.add); if (b.dataset.edit)
-    openTask(null, b.dataset.edit); if (b.dataset.delete && confirm('Excluir esta demanda?')) {
-    data.tasks = data.tasks.filter(t => t.id !== b.dataset.delete);
-    save();
-    render();
-} if (b.dataset.view) {
-    view = b.dataset.view;
-    document.querySelectorAll('.nav button').forEach(n => n.classList.toggle('active', n === b));
-    $('heading').textContent = b.textContent.trim().replace(/^[^\p{L}]+/u, '');
-    $('filter').value = 'all';
-    render();
-} });
+document.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+    if (d.add) openTask(d.add);
+    if (d.edit) openTask(null, d.edit);
+    if (d.move) { const t = data.tasks.find(x => x.id === d.move); if (t) { t.date = t.date < today() ? today() : iso(add(parse(t.date), 1)); save(); render(); toast('Movida para ' + fmt(parse(t.date))); } }
+    if (d.delete) { const i = data.tasks.findIndex(x => x.id === d.delete); if (i < 0) return; const [t] = data.tasks.splice(i, 1); save(); render(); toast('Demanda excluída', () => { data.tasks.splice(i, 0, t); save(); render(); }); }
+    if (d.view) { view = d.view; document.querySelectorAll('.nav button').forEach(n => n.classList.toggle('active', n === b)); $('heading').textContent = b.textContent.trim(); $('filter').value = 'all'; render(); }
+});
 document.addEventListener('change', e => { if (e.target.dataset.toggle) {
     let t = data.tasks.find(t => t.id === e.target.dataset.toggle);
     if (t) {
@@ -289,7 +343,14 @@ $('prev').onclick = () => { anchor = add(anchor, -7); render(); };
 $('next').onclick = () => { anchor = add(anchor, 7); render(); };
 $('now').onclick = () => { anchor = new Date(); document.querySelector('[data-view=week]').click(); };
 $('search').oninput = render;
-$('filter').onchange = render;
+$('filter').onchange = $('cat').onchange = render;
+[...$('category').options].forEach(o => $('cat').add(new Option(o.value, o.value)));
+// Arrastar uma demanda para outro dia.
+document.addEventListener('dragstart', e => { const k = e.target.closest?.('.task'); if (k) e.dataTransfer.setData('text/plain', k.dataset.id); });
+document.addEventListener('dragover', e => { if (e.target.closest?.('.day')) e.preventDefault(); });
+document.addEventListener('drop', e => { const d = e.target.closest?.('.day'); if (!d) return; e.preventDefault(); const t = data.tasks.find(x => x.id === e.dataTransfer.getData('text/plain')); if (t && t.date !== d.dataset.date) { t.date = d.dataset.date; save(); render(); toast('Movida para ' + fmt(parse(t.date))); } });
+// Atalhos: N = nova demanda, / = buscar.
+document.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select') || $('modal').open) return; if (e.key === 'n') { e.preventDefault(); $('new').click(); } if (e.key === '/') { e.preventDefault(); $('search').focus(); } });
 $('notes').oninput = () => { data.notes[iso(monday(anchor))] = $('notes').value; save(); };
 // 7. Exportação e restauração de backups JSON.
 $('export').onclick = () => { let url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })), a = document.createElement('a'); a.href = url; a.download = 'planner-backup-' + today() + '.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); };
