@@ -6,7 +6,7 @@
 <title>Planner Digital · Gestão de demandas</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f5f4f8;--surface:#fff;--line:#e1dfea;--line2:#eeedf4;--ink:#1a1730;--soft:#5a5873;--mute:#6b6983;--brand:#3d3478;--brand-d:#2f2763;--brand-l:#ece9f8;--side:#1b1830;--red:#a4262c;--sh:0 1px 2px #1a173014;--sans:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 *{box-sizing:border-box}
@@ -199,6 +199,73 @@ dialog::backdrop{background:#30243c66;backdrop-filter:blur(4px)}dialog h2{color:
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;transform:none!important}}
 @media print{main,body{background:#fff}.card,.day,.notes,.metrics{box-shadow:none}.metrics{gap:4px}.notes textarea{background:#fff}.empty::before{display:none}}
 
+/* Camada final: mais legível, macia e fluida. O layout e a estrutura continuam os mesmos. */
+:root{--ink:#2b2036;--soft:#5f4d6b;--mute:#6f5d7b;--ease:cubic-bezier(.22,1,.36,1);--spring:cubic-bezier(.34,1.56,.64,1);--round:'Nunito','IBM Plex Sans',system-ui,sans-serif}
+html{scroll-behavior:smooth}
+body{font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:#ecd8f6;color:#3a2150}
+h1,h2,h3,.brand,.number{font-family:var(--round)}
+h1{font-size:20px;font-weight:800}
+h2{font-size:30px;font-weight:800;letter-spacing:-.5px}
+.brand{font-size:17px;font-weight:800}
+.muted{font-size:13.5px}.small{font-size:13px}.status{font-size:12.5px}
+.intro .muted{font-size:14.5px}
+.logo .small,.foot{color:#d6c7e0}.logo .small{font-size:12.5px}.foot{font-size:12.5px}
+.logo svg{transition:transform .5s var(--spring)}.logo:hover svg{transform:rotate(-8deg) scale(1.08)}
+.nav button{font-size:14.5px;padding:11px 14px;border-radius:14px}
+.nav button svg{transition:transform .35s var(--spring)}.nav button:hover svg{transform:rotate(-8deg) scale(1.12)}
+button{border-radius:14px;transition:background .2s,border-color .2s,box-shadow .25s,transform .3s var(--spring)}
+button:hover{transform:translateY(-1px)}button:active{transform:scale(.96)}
+.nav button:hover{transform:translateX(3px)}
+header{padding:16px 32px}
+.primary{border-radius:99px;padding:10px 20px;font-weight:600}
+input,select,textarea{font-size:14.5px;border-radius:12px}
+.toolbar{border-radius:18px}.toolbar strong{font-family:var(--round);font-size:16px;font-weight:700;color:#5c4377}
+.toolbar button{border-radius:50%}.toolbar #now{border-radius:99px}
+/* indicadores */
+.card{border-radius:20px;padding:18px 22px 20px;position:relative}
+.card .small{font-size:13px;color:var(--soft)}
+.number{font-size:36px;font-weight:800;letter-spacing:-.5px}
+.metrics .card::after{position:absolute;top:14px;right:16px;font-size:20px;opacity:.9}
+.metrics .card:nth-child(1)::after{content:'🌼'}.metrics .card:nth-child(2)::after{content:'⏰'}.metrics .card:nth-child(3)::after{content:'🌱'}.metrics .card:nth-child(4)::after{content:'✨'}
+.bar{height:10px;border-radius:99px}.bar i{border-radius:99px;transition:width .8s var(--ease)}
+/* dias e tarefas */
+.day{border-radius:20px}
+.dayhead{padding:16px 18px 13px}.dayhead h3{font-size:17px;font-weight:800}.dayhead div{font-size:12.5px;color:var(--mute)}
+.dayhead.today{background:linear-gradient(120deg,#6f4d96,#8a67ab);border-bottom-color:#6f4d96}.dayhead.today div{color:#f3e8fb}
+.dayhead.today h3::after{content:' ♡'}
+.badge{font-size:11.5px;padding:3px 10px}
+.tasks{padding:14px 14px 4px}
+.task{padding:12px 14px;gap:12px;margin-bottom:10px;border-radius:16px;transition:background .2s,border-color .2s,box-shadow .25s,transform .3s var(--ease)}
+.task:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px #79579e77}
+.taskbody b{font-size:14.5px;font-weight:600;line-height:1.4;color:var(--ink)}
+.done b{color:#6f766f}
+.tag{font-size:12px;padding:3px 10px;border-radius:99px;color:#5f4a70}.tag:first-child::before{border-radius:50%}
+.tag.prio{color:#6b4710}.tag.alta{color:#962d4b}.tag.baixa{color:#2f5f44}
+.task input{width:22px;height:22px;margin-top:0;border-width:2px;border-radius:50%;transition:background .2s,border-color .2s,transform .3s var(--spring)}
+.task input:checked{background-size:13px}.task input:hover{transform:scale(1.15)}
+.icon{border-radius:50%;transition:background .2s,color .2s,transform .3s var(--spring)}.icon:hover{transform:scale(1.12)}
+.add{font-size:14px;font-weight:600;padding:10px;border-radius:14px}
+.empty{font-size:14px;color:#7d6c88}.empty::before{content:'🌸';font-size:26px;animation:float 3.6s ease-in-out infinite}
+.notes{border-radius:20px}.notes textarea{font-size:15px}
+dialog{border-radius:24px}dialog h2{font-family:var(--round);font-size:22px;font-weight:800}
+form label{font-size:13.5px}
+#toast{font-size:14px;border-radius:16px;transition:opacity .25s,transform .5s var(--spring)}
+/* movimento */
+@keyframes rise-in{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.enter>*{animation:rise-in .55s var(--ease) backwards}
+.enter>:nth-child(2){animation-delay:.06s}.enter>:nth-child(3){animation-delay:.12s}.enter>:nth-child(4){animation-delay:.18s}.enter>:nth-child(5){animation-delay:.24s}.enter>:nth-child(6){animation-delay:.3s}.enter>:nth-child(7){animation-delay:.36s}.enter>:nth-child(n+8){animation-delay:.42s}
+#weekend.enter>:nth-child(n){animation-delay:.36s}#weekend.enter>:nth-child(2){animation-delay:.42s}
+@keyframes pop{0%{transform:scale(.94);opacity:.5}60%{transform:scale(1.02)}100%{transform:none;opacity:1}}
+@keyframes tick{0%{transform:scale(.55)}100%{transform:scale(1)}}
+@keyframes float{50%{transform:translateY(-4px)}}
+.task.pop{animation:pop .5s var(--spring)}.task.pop input:checked{animation:tick .5s var(--spring)}
+.spark{position:fixed;left:0;top:0;z-index:30;pointer-events:none;font-size:15px;color:#b07cc9;animation:spark .85s var(--ease) forwards}
+@keyframes spark{from{transform:translate(var(--x0),var(--y0)) scale(.4);opacity:1}to{transform:translate(var(--x1),var(--y1)) scale(1.1) rotate(var(--r));opacity:0}}
+@media(max-width:760px){h2{font-size:25px}.number{font-size:30px}.nav button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.spark{display:none}html{scroll-behavior:auto}}
+@media print{.metrics .card::after,.dayhead.today h3::after{display:none}.enter>*{animation:none}}
+
 </style></head>
 <body>
 <aside>
@@ -297,7 +364,24 @@ catch (e) {
 }
 ;
 // 2. Estado da interface e utilitários de datas.
-let view = 'all', anchor = new Date(), editing = null;
+let view = 'all', anchor = new Date(), editing = null, animate = true, touched = null, celebrate = false;
+const reduceMotion = () => matchMedia('(prefers-reduced-motion:reduce)').matches;
+const prevM = [];
+function tween(el, from, to, suffix) {
+  if (reduceMotion() || from === to) return;
+  const t0 = performance.now(), dur = 600;
+  (function f(n) { const p = Math.min(1, (n - t0) / dur), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(from + (to - from) * e) + suffix; if (p < 1) requestAnimationFrame(f); })(t0);
+}
+function burst(el) {
+  if (!el || reduceMotion()) return;
+  const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, glyphs = ['✦', '♡', '✿', '✧'];
+  for (let i = 0; i < 8; i++) {
+    const s = document.createElement('span'), a = Math.PI * 2 * i / 8 + Math.random() * .5, d = 34 + Math.random() * 26;
+    s.className = 'spark'; s.textContent = glyphs[i % 4];
+    s.style.cssText = `--x0:${cx}px;--y0:${cy}px;--x1:${cx + Math.cos(a) * d}px;--y1:${cy + Math.sin(a) * d - 10}px;--r:${Math.round(Math.random() * 120 - 60)}deg`;
+    document.body.appendChild(s); setTimeout(() => s.remove(), 900);
+  }
+}
 const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, parse = s => new Date(s + 'T12:00:00'), add = (d, n) => { let x = new Date(d); x.setDate(x.getDate() + n); return x; }, monday = d => add(d, -((d.getDay() + 6) % 7)), today = () => iso(new Date()), fmt = d => d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }), esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 // 3. Persistência das demandas. Ponto de integração futura com Supabase.
 function save() { try {
@@ -312,10 +396,16 @@ function openTask(date, id) { editing = id || null; let t = data.tasks.find(x =>
 // 5. Indicadores, filtros e renderização do planner.
 const CAT = {'Histórias':'#4f5bd5','Campanhas':'#b8498a','Chamados':'#c97a1e','Homologações':'#23826f','Reuniões':'#2f7ab5','Relatórios':'#8a7a2e','Outras demandas':'#7d869c'}, RANK = {'Alta':0,'Média':1,'Baixa':2};
 function render() {
+  ['metrics', 'board', 'weekend'].forEach(id => $(id).classList.remove('enter'));
   const t0 = today(), start = monday(anchor), end = add(start, 6), weekKey = iso(start);
   const scope = view === 'all' ? data.tasks : view === 'week' ? data.tasks.filter(t => t.date >= weekKey && t.date <= iso(end)) : view === 'today' ? data.tasks.filter(t => t.date === t0) : data.tasks.filter(t => view === 'pending' ? !t.done : t.done);
   const done = scope.filter(t => t.done).length, late = scope.filter(t => !t.done && t.date < t0).length, pct = scope.length ? Math.round(done / scope.length * 100) : 0;
   $('metrics').innerHTML = [['Pendentes', scope.length - done], ['Atrasadas', late], ['Concluídas', done], ['Progresso', pct + '%']].map(([a, b], i) => `<div class="card ${i === 1 && late ? 'late' : ''}"><div class="small">${a}</div><div class="number">${b}</div>${i === 3 ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ''}</div>`).join('');
+  const vals = [scope.length - done, late, done, pct];
+  document.querySelectorAll('#metrics .number').forEach((el, i) => { if (prevM[i] !== undefined) tween(el, prevM[i], vals[i], i === 3 ? '%' : ''); });
+  const bi = document.querySelector('#metrics .bar i');
+  if (bi && prevM[3] !== undefined && prevM[3] !== pct && !reduceMotion()) { bi.style.width = prevM[3] + '%'; requestAnimationFrame(() => requestAnimationFrame(() => bi.style.width = pct + '%')); }
+  prevM.splice(0, 4, ...vals);
   $('range').textContent = view === 'week' ? `${fmt(start)} – ${fmt(end)} / ${end.getFullYear()}` : view === 'today' ? fmt(new Date()) : 'Todas as semanas';
   $('prev').hidden = $('next').hidden = view !== 'week'; $('notesBox').hidden = view !== 'week'; $('notes').value = data.notes[weekKey] || '';
   const q = $('search').value.toLowerCase(), f = $('filter').value, c = $('cat').value;
@@ -332,6 +422,8 @@ function render() {
   $('board').className = 'week ' + (view === 'week' ? '' : 'list');
   $('board').innerHTML = (view === 'week' ? dates.slice(0, 5) : dates).map(dayHTML).join('') || '<div class="card">Nenhuma demanda encontrada.</div>';
   $('weekend').innerHTML = view === 'week' ? dates.slice(5).map(dayHTML).join('') : '';
+  if (animate) { ['metrics', 'board', 'weekend'].forEach(id => $(id).classList.add('enter')); animate = false; }
+  if (touched) { const k = document.querySelector('.task[data-id="' + CSS.escape(touched) + '"]'); if (k) { k.classList.add('pop'); if (celebrate) burst(k.querySelector('input')); } touched = null; celebrate = false; }
 }
 let tm;
 function toast(msg, undo) { const el = $('toast'); el.innerHTML = esc(msg) + (undo ? ' <button id="undo">Desfazer</button>' : ''); el.classList.add('show'); clearTimeout(tm); tm = setTimeout(() => el.classList.remove('show'), 6000); if (undo) $('undo').onclick = () => { undo(); el.classList.remove('show'); }; }
@@ -340,27 +432,27 @@ $('form').onsubmit = e => { e.preventDefault(); let title = $('title').value.tri
     return; let old = data.tasks.find(t => t.id === editing), t = { id: old?.id || Date.now().toString(36) + Math.random().toString(36).slice(2), title, date: $('date').value, priority: $('priority').value, category: $('category').value, detail: $('detail').value, done: old?.done || false }; if (old)
     Object.assign(old, t);
 else
-    data.tasks.push(t); anchor = parse(t.date); save(); $('modal').close(); render(); };
+    data.tasks.push(t); anchor = parse(t.date); touched = t.id; save(); $('modal').close(); render(); };
 $('cancel').onclick = () => $('modal').close();
 $('new').onclick = () => openTask(view === 'week' && iso(monday(anchor)) !== iso(monday(new Date())) ? iso(monday(anchor)) : today());
 document.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
     if (d.add) openTask(d.add);
     if (d.edit) openTask(null, d.edit);
-    if (d.move) { const t = data.tasks.find(x => x.id === d.move); if (t) { t.date = t.date < today() ? today() : iso(add(parse(t.date), 1)); save(); render(); toast('Movida para ' + fmt(parse(t.date))); } }
+    if (d.move) { const t = data.tasks.find(x => x.id === d.move); if (t) { t.date = t.date < today() ? today() : iso(add(parse(t.date), 1)); touched = t.id; save(); render(); toast('Movida para ' + fmt(parse(t.date))); } }
     if (d.delete) { const i = data.tasks.findIndex(x => x.id === d.delete); if (i < 0) return; const [t] = data.tasks.splice(i, 1); save(); render(); toast('Demanda excluída', () => { data.tasks.splice(i, 0, t); save(); render(); }); }
-    if (d.view) { view = d.view; document.querySelectorAll('.nav button').forEach(n => n.classList.toggle('active', n === b)); $('heading').textContent = b.textContent.trim(); $('filter').value = 'all'; render(); }
+    if (d.view) { view = d.view; animate = true; document.querySelectorAll('.nav button').forEach(n => n.classList.toggle('active', n === b)); $('heading').textContent = b.textContent.trim(); $('filter').value = 'all'; render(); }
 });
 document.addEventListener('change', e => { if (e.target.dataset.toggle) {
     let t = data.tasks.find(t => t.id === e.target.dataset.toggle);
     if (t) {
-        t.done = e.target.checked;
+        t.done = e.target.checked; touched = t.id; celebrate = t.done;
         save();
         render();
     }
 } });
-$('prev').onclick = () => { anchor = add(anchor, -7); render(); };
-$('next').onclick = () => { anchor = add(anchor, 7); render(); };
+$('prev').onclick = () => { anchor = add(anchor, -7); animate = true; render(); };
+$('next').onclick = () => { anchor = add(anchor, 7); animate = true; render(); };
 $('now').onclick = () => { anchor = new Date(); document.querySelector('[data-view=week]').click(); };
 $('search').oninput = render;
 $('filter').onchange = $('cat').onchange = render;
@@ -368,7 +460,7 @@ $('filter').onchange = $('cat').onchange = render;
 // Arrastar uma demanda para outro dia.
 document.addEventListener('dragstart', e => { const k = e.target.closest?.('.task'); if (k) e.dataTransfer.setData('text/plain', k.dataset.id); });
 document.addEventListener('dragover', e => { if (e.target.closest?.('.day')) e.preventDefault(); });
-document.addEventListener('drop', e => { const d = e.target.closest?.('.day'); if (!d) return; e.preventDefault(); const t = data.tasks.find(x => x.id === e.dataTransfer.getData('text/plain')); if (t && t.date !== d.dataset.date) { t.date = d.dataset.date; save(); render(); toast('Movida para ' + fmt(parse(t.date))); } });
+document.addEventListener('drop', e => { const d = e.target.closest?.('.day'); if (!d) return; e.preventDefault(); const t = data.tasks.find(x => x.id === e.dataTransfer.getData('text/plain')); if (t && t.date !== d.dataset.date) { t.date = d.dataset.date; touched = t.id; save(); render(); toast('Movida para ' + fmt(parse(t.date))); } });
 // Atalhos: N = nova demanda, / = buscar.
 document.addEventListener('keydown', e => { if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input,textarea,select') || $('modal').open) return; if (e.key === 'n') { e.preventDefault(); $('new').click(); } if (e.key === '/') { e.preventDefault(); $('search').focus(); } });
 $('notes').oninput = () => { data.notes[iso(monday(anchor))] = $('notes').value; save(); };
