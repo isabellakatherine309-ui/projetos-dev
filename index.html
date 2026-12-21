@@ -624,6 +624,36 @@ summary .i{color:var(--green);width:18px;height:18px}
  #printArea .i{width:14px;height:14px}
  #printArea .tag,#printArea .paperhead,#printArea .track{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
+/* Responsividade extra */
+img,svg{max-width:100%}
+.taskname,.record p,.simpleitem{overflow-wrap:anywhere}
+@media(min-width:651px) and (max-width:1000px){.weekboard:not(.weekend),.weekboard.weekend{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}}
+@media(pointer:coarse){.icon{min-width:40px;min-height:40px}.mini .icon{min-width:34px;min-height:34px}input.check{min-width:22px;min-height:22px}nav button,.bottomnav>button{min-height:44px}}
+@media(max-height:520px){aside{overflow-y:auto}.drawer .modalhead,.drawer .modalfoot{padding-block:8px}}
+@media(max-width:1000px){
+ aside{display:flex;visibility:hidden;transform:translateX(-105%);overflow-y:auto;height:100dvh}
+ body.openmenu aside{visibility:visible;transform:none}
+}
+/* Animações */
+@media screen and (prefers-reduced-motion:no-preference){
+ @media(max-width:1000px){aside{transition:transform .28s cubic-bezier(.2,.8,.2,1),visibility .28s}}
+ body.openmenu #shade{animation:fade .25s}
+ .entering .pagehead>div:first-child{animation:rise .35s ease-out backwards}
+ .entering #metrics>*,.entering #board .row,.entering #board .day,.entering #board .cell,.entering #reportPaper>*{animation:rise .38s ease-out backwards;animation-delay:calc(var(--n,0)*45ms)}
+ .entering .track>div{animation:grow .7s ease-out backwards;transform-origin:left}
+ button,.tag,.row,.mini,.day,input.check{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .15s}
+ button:active{transform:scale(.96)}
+ input.check:active{transform:scale(.8)}
+ @media(hover:hover){button.stat:hover,.mini:hover{transform:translateY(-2px);box-shadow:0 6px 16px #183b2a1a}}
+ .drag-target{transform:scale(1.015)}
+ #toast:not([hidden]){animation:toastin .3s cubic-bezier(.2,.8,.2,1)}
+ #rowmenu:not([hidden]){animation:rise .16s ease-out}
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes toastin{from{opacity:0;translate:0 18px}}
+
 </style>
 </head>
 <body>
@@ -1576,6 +1606,31 @@ document.addEventListener('dragend',stopDrag);
 window.addEventListener('focus',()=>{if(today()!==screenDate){screenDate=today();render()}});
 render();
 
+
+/* Animações: entrada ao trocar de tela e contagem dos indicadores */
+(()=>{
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ let timer,last={};
+ function enter(){
+  document.querySelectorAll('#metrics,#board,#reportPaper').forEach(box=>box.querySelectorAll(box.id==='board'?'.row,.day,.cell':':scope>*').forEach((el,i)=>el.style.setProperty('--n',Math.min(i,10))));
+  document.body.classList.add('entering');clearTimeout(timer);
+  timer=setTimeout(()=>document.body.classList.remove('entering'),900);
+ }
+ const heading=document.getElementById('heading');
+ new MutationObserver(enter).observe(heading,{childList:true,characterData:true,subtree:true});
+ function count(){
+  document.querySelectorAll('#metrics strong').forEach((el,i)=>{
+   const end=parseInt(el.textContent),pct=el.textContent.includes('%')?'%':'',from=last[i]??0;
+   last[i]=end;if(isNaN(end)||end===from)return;
+   const arc=pct&&el.parentNode.querySelector('circle+circle');
+   if(arc)arc.animate([{strokeDasharray:from+' 100'},{strokeDasharray:end+' 100'}],{duration:600,easing:'ease-out'});
+   const start=performance.now();
+   (function step(now){const p=Math.max(0,Math.min((now-start)/600,1));el.textContent=Math.round(from+(end-from)*p)+pct;if(p<1&&el.isConnected)requestAnimationFrame(step)})(start);
+  });
+ }
+ new MutationObserver(count).observe(document.getElementById('metrics'),{childList:true});
+ count();enter();
+})();
 </script>
 </body>
 </html>
